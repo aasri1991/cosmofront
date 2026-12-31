@@ -1,0 +1,33 @@
+// The languages the platform writes for: a blog translation, and the default words of each service.
+export const LOCALES = [
+  "fr",
+  "en",
+  "es",
+  "de",
+  "it",
+  "pt",
+  "nl",
+  "ar",
+  "he",
+  "tr",
+  "el",
+  "ru",
+  "uk",
+  "pl",
+  "cs",
+  "ro",
+  "hu",
+  "sv",
+  "da",
+  "no",
+  "fi",
+  "zh",
+  "ja",
+  "ko",
+  "vi",
+  "th",
+  "id",
+  "hi",
+] as const;
+
+export type Locale = (typeof LOCALES)[number];

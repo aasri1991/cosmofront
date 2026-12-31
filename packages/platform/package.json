@@ -1,0 +1,74 @@
+{
+  "name": "@cosmofront/platform",
+  "version": "0.1.0",
+  "description": "The Cosmofront services a site's code opts into: pictures, third-party embeds, consent, the blog and its comments, redirects, analytics, the contact email, the visitor accounts' emails and the newsletter's sign-ups.",
+  "homepage": "https://cosmofront.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aasri1991/cosmofront.git",
+    "directory": "packages/platform"
+  },
+  "bugs": {
+    "url": "https://github.com/aasri1991/cosmofront/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./esm/index.d.ts",
+      "default": "./esm/index.js"
+    },
+    "./server": {
+      "types": "./esm/server/index.d.ts",
+      "react-server": "./esm/server/index.js",
+      "workerd": "./esm/server/index.js",
+      "worker": "./esm/server/index.js",
+      "node": "./esm/server/index.js",
+      "browser": "./esm/server/browser.js",
+      "default": "./esm/server/index.js"
+    },
+    "./react": {
+      "types": "./esm/react/index.d.ts",
+      "default": "./esm/react/index.js"
+    },
+    "./words/*": {
+      "types": "./esm/words/*.d.ts",
+      "default": "./esm/words/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "esm",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf esm && tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "tsc -p test/tsconfig.json && node --test \"test/**/*.test.ts\""
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "zod": "^4"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
