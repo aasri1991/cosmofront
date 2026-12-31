@@ -209,3 +209,9 @@ gives. It answers a code (`SubscribeResult`): `{ ok: true, stored }`, where the 
 open and `stored` is false on the draft, which keeps nothing; or `{ ok: false, reason }`, `full`
 when the site's list reached its ceiling. The answer is the same whether the address was in the list or not. Cosmofront
 writes the confirmation email and answers the reader's confirmation and unsubscribe links itself; it sends no newsletter.
+
+## Source, changes and licence
+
+The source is on [GitHub](https://github.com/aasri1991/cosmofront/tree/main/packages/platform), where each version's
+changes are listed in the [changelog](https://github.com/aasri1991/cosmofront/blob/main/packages/platform/CHANGELOG.md)
+and questions and faults are taken as [issues](https://github.com/aasri1991/cosmofront/issues). MIT licence.
