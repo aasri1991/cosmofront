@@ -1,6 +1,6 @@
 # Cosmofront packages
 
-The open-source packages of [Cosmofront](https://cosmofront.app), published on npm under `@cosmofront`.
+The open-source packages of [Cosmofront](https://cosmofront.com), published on npm under `@cosmofront`.
 
 | Package                                     | What it is                                                                                            |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |

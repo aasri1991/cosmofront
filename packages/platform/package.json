@@ -2,7 +2,7 @@
   "name": "@cosmofront/platform",
   "version": "0.1.0",
   "description": "The Cosmofront services a site's code opts into: pictures, third-party embeds, consent, the blog and its comments, redirects, analytics, the contact email, the visitor accounts' emails and the newsletter's sign-ups.",
-  "homepage": "https://cosmofront.app",
+  "homepage": "https://cosmofront.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aasri1991/cosmofront.git",
