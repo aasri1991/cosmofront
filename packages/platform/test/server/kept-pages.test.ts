@@ -151,7 +151,7 @@ test("case C30: a blog answer's entries and due time are remembered, and a 'not 
   assert.ok(seconds !== undefined && seconds <= 3600 && seconds >= 3598, String(seconds));
 });
 
-test("case C30: the last good answer served while the platform fails still names its entries", async () => {
+test("case C30: the last good answer served while the platform fails still names its entries, and its page is kept a minute", async () => {
   answers.set(articleRead("second"), coreAnswer({ post: { article: article("a2", "second") } }, { entries: "a2" }));
   await readArticle("second");
   answers.set(articleRead("second"), () => new Response("down", { status: 503 }));
@@ -164,7 +164,35 @@ test("case C30: the last good answer served while the platform fails still names
     console.error = errors;
   });
   assert.equal(served.headers.get("x-cosmofront-entries"), "a2");
-  assert.equal(served.headers.get("cache-control"), SHARED);
+  assert.equal(sharedAgeIn(served), 60);
+
+  // The platform answers again: the page is kept as long as its route says.
+  answers.set(articleRead("second"), coreAnswer({ post: { article: article("a2", "second") } }, { entries: "a2" }));
+  const back = await collectPage(get("/blog/second"), async () => {
+    await readArticle("second");
+    return page(SHARED);
+  });
+  assert.equal(back.headers.get("cache-control"), SHARED);
+});
+
+test("case C30: a remembered answer never keeps a page past its next scheduled article", async () => {
+  const due = Date.now() + 20_000;
+  answers.set(
+    articleRead("third"),
+    coreAnswer({ post: { article: article("a3", "third") } }, { entries: "a3", until: due }),
+  );
+  await readArticle("third");
+  answers.set(articleRead("third"), () => new Response("down", { status: 503 }));
+  const errors = console.error;
+  console.error = () => undefined;
+  const served = await collectPage(get("/blog/third"), async () => {
+    await readArticle("third");
+    return page(SHARED);
+  }).finally(() => {
+    console.error = errors;
+  });
+  const seconds = sharedAgeIn(served);
+  assert.ok(seconds !== undefined && seconds <= 20 && seconds >= 18, String(seconds));
 });
 
 test("case C31: reads made while the page streams are collected, every entry once", async () => {

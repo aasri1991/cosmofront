@@ -24,11 +24,16 @@ export function resolveBlogAddress(href: string, links: BlogLinks): string | und
   return link === undefined ? href : links(link.kind, link.slug);
 }
 
+// Written as the platform writes a text's own attributes, which the blog's pieces read back.
+const escapeAttribute = (value: string): string =>
+  value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
 // The entries a text links to, given the site's addresses; a link to a page the site lacks keeps its words alone.
 export function linkBlogEntries(html: string, links: BlogLinks): string {
   return html.replace(ENTRY_LINK, (whole, href: string, words: string) => {
     const address = resolveBlogAddress(href, links);
-    return address === undefined ? words : whole.replace(href, address);
+    // A function: a `$` in the address is not a pattern of `replace`.
+    return address === undefined ? words : whole.replace(href, () => escapeAttribute(address));
   });
 }
 

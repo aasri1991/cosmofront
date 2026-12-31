@@ -7,6 +7,9 @@ import { settings } from "../settings/settings.ts";
 const API_VERSION = "v1";
 const TIMEOUT_MS = 5000;
 const KEPT_ANSWERS = 200;
+// How long a page built from a remembered answer is kept: an entry changed while the platform failed would
+// otherwise show its old content until its next change.
+const REMEMBERED_PAGE_MS = 60_000;
 
 export type PlatformQuery = Record<string, string | number | boolean | string[] | undefined>;
 
@@ -81,7 +84,7 @@ async function read(address: string, key: string, path: string): Promise<KeptAns
       throw error;
     }
     console.error(`${error.message} for ${path}: its last answer is served.`);
-    return last;
+    return { ...last, until: Math.min(last.until ?? Infinity, Date.now() + REMEMBERED_PAGE_MS) };
   }
 }
 
