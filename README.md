@@ -1,10 +1,11 @@
 # Cosmofront packages
 
-The open-source packages of [Cosmofront](https://cosmofront.com), published on npm under `@cosmofront`.
+The open-source packages of [Cosmofront](https://cosmofront.com), published on npm.
 
 | Package                                     | What it is                                                                                            |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | [`@cosmofront/platform`](packages/platform) | The Cosmofront services a site's code opts into: pictures, the blog and its comments, emails, consent |
+| [`cosmofront`](packages/cosmofront)         | The name of the command line, which is not released yet                                               |
 
 ## Working here
 
@@ -33,6 +34,9 @@ Versions and changelogs are kept by [Changesets](https://changesets.dev).
 
 Publishing uses npm's trusted publishing: npm accepts a version only from this repository's `release.yml` workflow, no
 token is kept anywhere, and each version carries a provenance statement naming the commit it was built from.
+
+A new package's first version is published by hand, then the workflow is named as its trusted publisher on npm: npm
+accepts a workflow only for a package that exists.
 
 ## Licence
 
