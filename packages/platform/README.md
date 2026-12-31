@@ -209,3 +209,7 @@ gives. It answers a code (`SubscribeResult`): `{ ok: true, stored }`, where the 
 open and `stored` is false on the draft, which keeps nothing; or `{ ok: false, reason }`, `full`
 when the site's list reached its ceiling. The answer is the same whether the address was in the list or not. Cosmofront
 writes the confirmation email and answers the reader's confirmation and unsubscribe links itself; it sends no newsletter.
+
+## Licence
+
+MIT
