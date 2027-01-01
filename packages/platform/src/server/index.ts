@@ -1,4 +1,5 @@
 // What reads the settings the platform hands a site, its keys included: the site's server only.
+export { analyticsScript, type AnalyticsScript } from "./analytics/analytics.ts";
 export {
   deleteAuthorComments,
   deleteComment,

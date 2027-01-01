@@ -3,12 +3,12 @@
 The services Cosmofront runs for a site, for the site's own code to opt into. Nothing here shapes a page: every
 component is unstyled and takes its words from the site.
 
-| Import                                | What it holds                                                                                                                  | Where it runs                 |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
-| `@cosmofront/platform`                | Types, `LOCALES`, the consent `PURPOSES`, the blog's link and category helpers, the upload key checks.                         | Anywhere, a browser included. |
-| `@cosmofront/platform/server`         | Blog reads, comments and feed, kept pages, redirects, `uploadAddress`, `sendMail`, `sendAuthMail`, `subscribe`, `signVisitor`. | The site's server only.       |
-| `@cosmofront/platform/react`          | `Picture`, `Blog.*`, `Comments.*`, `Embed.*`, `Consent.*`, `Analytics`.                                                        | React, rendered on a server.  |
-| `@cosmofront/platform/words/<locale>` | Optional default words (`consent`, `embed`, `comments`) in each of the 28 `LOCALES`.                                           | Anywhere.                     |
+| Import                                | What it holds                                                                                                                                     | Where it runs                 |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `@cosmofront/platform`                | Types, `LOCALES`, the consent `PURPOSES`, the blog's link and category helpers, the upload key checks.                                            | Anywhere, a browser included. |
+| `@cosmofront/platform/server`         | Blog reads, comments and feed, kept pages, redirects, `uploadAddress`, `sendMail`, `sendAuthMail`, `subscribe`, `signVisitor`, `analyticsScript`. | The site's server only.       |
+| `@cosmofront/platform/react`          | `Picture`, `Blog.*`, `Comments.*`, `Embed.*`, `Consent.*`, `Analytics`.                                                                           | React, rendered on a server.  |
+| `@cosmofront/platform/words/<locale>` | Optional default words (`consent`, `embed`, `comments`) in each of the 28 `LOCALES`.                                                              | Anywhere.                     |
 
 ```sh
 npm install @cosmofront/platform zod
@@ -20,8 +20,10 @@ so its build stops on the import. A type is exported with the code it describes:
 `MailStyle`, `Words`…) from the first entry, a call's options and answers (`MailResult`, `CommentResult`…) from
 `/server`.
 
-`/react` is plain React 19, no framework's library: its browser parts carry `"use client"`, the rest renders on the
-server, where `Picture` and `Analytics` read the site's addresses. Another view library gets an entry of its own
+`/react` is plain React 19, no framework's library: its browser parts carry `"use client"`, and every part renders on
+a server and in a browser alike, except `Analytics`, which reads the site's settings as it renders: it is for a
+framework whose components render on the server alone. Where they render in the browser too, server code reads
+`analyticsScript()` from `/server` and hands its attributes to the page's head. Another view library gets an entry of its own
 beside it, and its library as an optional peer. The package has no dependency of its own: `zod` is a peer, `react` an
 optional one.
 
