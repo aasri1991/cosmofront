@@ -1,6 +1,6 @@
 {
   "name": "cosmofront",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "The command line of Cosmofront: start a site, clone it, run its draft on your computer, copy a design of the catalog.",
   "homepage": "https://cosmofront.com",
   "repository": {
