@@ -128,15 +128,26 @@ test("a refusal reloads the page only when it takes back an agreement", () => {
   assert.equal(reloads, 1);
 });
 
-test("a browser that refuses storage is still told of the answer, which is not kept", () => {
+test("a browser that refuses storage has answered for this page: the banner closes and what was accepted loads", () => {
+  const release = holdGate("video", "media");
   let heard = 0;
   subscribeToConsent(() => {
     heard += 1;
   });
   full = true;
+  assert.equal(askedPurposes(), "media");
   storeConsent({ media: true });
   assert.equal(heard, 1);
-  assert.equal(consentOf("media"), "unset");
+  assert.equal(stored.size, 0);
+  assert.equal(consentOf("media"), "accepted");
+  assert.equal(askedPurposes(), "");
+  storeConsent({ audience: false });
+  assert.deepEqual(storedChoices(), { audience: false, media: true });
+  // Storage answers again: the next answer is kept, with the ones the page remembered.
+  full = false;
+  storeConsent({ marketing: false });
+  assert.deepEqual(JSON.parse(stored.get(KEY) ?? "null").choices, { audience: false, marketing: false, media: true });
+  release();
 });
 
 test("a browser whose storage cannot be read has made no choice", () => {

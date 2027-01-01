@@ -11,3 +11,11 @@ test("a text's links to entries take the site's addresses", () => {
   );
   assert.equal(resolveBlogAddress("https://elsewhere.example", links), "https://elsewhere.example");
 });
+
+test("the site's address is written as an attribute: its marks escaped, a `$` left as it is", () => {
+  const links: BlogLinks = (kind, slug) => `/${kind}?slug=${slug}&from="$&"<b>`;
+  assert.equal(
+    linkBlogEntries('<a href="article:hello" title="Hello">Hi</a>', links),
+    '<a href="/article?slug=hello&amp;from=&quot;$&amp;&quot;&lt;b&gt;" title="Hello">Hi</a>',
+  );
+});

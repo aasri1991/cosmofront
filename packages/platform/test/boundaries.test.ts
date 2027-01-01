@@ -71,7 +71,7 @@ test("a browser part of the components never loads the server's code", () => {
   }
 });
 
-test("the components take one thing from the server's code: the settings, for the analytics script", () => {
+test("the components take one thing from the server's code: the analytics script", () => {
   const reached = filesUnder("react").flatMap((file) =>
     importsOf(file)
       .filter((specifier) => specifier.startsWith("."))
@@ -79,7 +79,7 @@ test("the components take one thing from the server's code: the settings, for th
       .filter((target) => target.startsWith("server/"))
       .map((target) => `${file} -> ${target}`),
   );
-  assert.deepEqual(reached, ["react/analytics/analytics.js -> server/settings/settings.js"]);
+  assert.deepEqual(reached, ["react/analytics/analytics.js -> server/analytics/analytics.js"]);
 });
 
 test("the server's code never loads a component", () => {

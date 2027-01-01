@@ -20,8 +20,13 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 const gates = new Map<string, Purpose>();
 const roots: string[] = [];
 let reopened = false;
+// The answer of a browser that refuses storage: it holds for this page, and the next page asks again.
+let unkept: StoredConsent | undefined;
 
 function readStored(): StoredConsent | undefined {
+  if (unkept !== undefined) {
+    return unkept;
+  }
   try {
     const parsed: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null");
     if (!isRecord(parsed) || typeof parsed["at"] !== "string" || !isRecord(parsed["choices"])) {
@@ -76,13 +81,12 @@ export const readPurposes = (list: string): Purpose[] =>
 export function storeConsent(choices: Choices): void {
   const previous = storedChoices();
   const withdrawn = PURPOSES.some((purpose) => previous[purpose] === true && choices[purpose] === false);
+  const consent: StoredConsent = { at: new Date().toISOString(), choices: { ...previous, ...choices } };
   try {
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ at: new Date().toISOString(), choices: { ...previous, ...choices } }),
-    );
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+    unkept = undefined;
   } catch {
-    // A browser that refuses storage is asked again on the next page: nothing loads meanwhile.
+    unkept = consent;
   }
   reopened = false;
   if (withdrawn) {
