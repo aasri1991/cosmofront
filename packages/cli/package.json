@@ -1,0 +1,39 @@
+{
+  "name": "cosmofront",
+  "version": "0.0.1",
+  "description": "The command line of Cosmofront: start a site, clone it, run its draft on your computer, copy a design of the catalog.",
+  "homepage": "https://cosmofront.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aasri1991/cosmofront.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/aasri1991/cosmofront/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cosmofront": "esm/cosmofront.js"
+  },
+  "files": [
+    "esm",
+    "!esm/**/*.d.ts",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf esm && tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "test": "tsc -p test/tsconfig.json && node --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "typescript": "7.0.2"
+  }
+}
