@@ -5,7 +5,7 @@ The open-source packages of [Cosmofront](https://cosmofront.com), published on n
 | Package                                     | What it is                                                                                            |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | [`@cosmofront/platform`](packages/platform) | The Cosmofront services a site's code opts into: pictures, the blog and its comments, emails, consent |
-| [`cosmofront`](packages/cosmofront)         | The name of the command line, which is not released yet                                               |
+| [`cosmofront`](packages/cli)                | The command line: start or import a site, clone it, run its draft, copy a design of the catalog       |
 
 ## Working here
 
