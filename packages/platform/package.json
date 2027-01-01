@@ -1,6 +1,6 @@
 {
   "name": "@cosmofront/platform",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The Cosmofront services a site's code opts into: pictures, third-party embeds, consent, the blog and its comments, redirects, analytics, the contact email, the visitor accounts' emails and the newsletter's sign-ups.",
   "homepage": "https://cosmofront.com",
   "repository": {
