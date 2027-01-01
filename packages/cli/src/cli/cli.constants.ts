@@ -1,8 +1,9 @@
 import { FRAMEWORK_IDS } from "../frameworks/frameworks.helpers.ts";
-import { APP_VARIABLE, COMMAND } from "../settings/settings.constants.ts";
+import { APP_VARIABLE } from "../settings/settings.constants.ts";
+import { TYPED } from "../settings/settings.ts";
 import { DEFAULT_APP } from "../settings/settings.ts";
 
-export const USAGE = `Usage: npx ${COMMAND} <command> [--app <address>] [-- <arguments of the dev script>]
+export const USAGE = `Usage: ${TYPED} <command> [--app <address>] [-- <arguments of the dev script>]
 
   login           approve this computer in your browser
   create [<name>] [--framework <framework>]

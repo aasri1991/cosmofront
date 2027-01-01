@@ -2,7 +2,7 @@ import { strict as assert } from "node:assert";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { installCommand, managerOf } from "../esm/managers/managers.helpers.js";
+import { installCommand, managerOf, runnerOf } from "../esm/managers/managers.helpers.js";
 import { installPackages, siteManager } from "../esm/managers/managers.js";
 import { testMachine, writeFiles } from "./support/test-machine.ts";
 
@@ -17,6 +17,15 @@ test("the lockfile names the manager, how it installs and how it runs the dev sc
     assert.equal(installCommand(manager), install);
     assert.deepEqual(manager.runDev(["--port", "3"]), runDev);
     assert.deepEqual(manager.runDev([]), ["run", "dev"]);
+  }
+});
+
+test("the manager that started the command is the one its hints name", () => {
+  assert.equal(runnerOf("npm/11.20.0 node/v26.13.1 darwin arm64 workspaces/false"), "npx");
+  assert.equal(runnerOf("pnpm/12.23.0 npm/? node/v26.13.1 darwin arm64"), "pnpm dlx");
+  assert.equal(runnerOf("bun/1.4.5 npm/? node/v26.13.1 darwin arm64"), "bunx");
+  for (const unknown of [undefined, "", "yarn/4.1.1 npm/? node/v26.13.1", "npmx/1"]) {
+    assert.equal(runnerOf(unknown), "npx");
   }
 });
 

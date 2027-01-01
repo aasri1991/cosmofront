@@ -5,7 +5,8 @@ import { frameworkIn } from "../frameworks/frameworks.helpers.ts";
 import type { Machine } from "../machine/machine.types.ts";
 import { managerOf } from "../managers/managers.helpers.ts";
 import { askText } from "../prompt/prompt.ts";
-import { COMMAND, DRAFT_BRANCH } from "../settings/settings.constants.ts";
+import { DRAFT_BRANCH } from "../settings/settings.constants.ts";
+import { TYPED } from "../settings/settings.ts";
 import { startSite } from "../site/new-site.ts";
 import type { NewSite } from "../site/new-site.types.ts";
 import { CLONE_REMOTE, SITE_REMOTE } from "../site/site.constants.ts";
@@ -30,7 +31,7 @@ async function readProject(machine: Machine, app: string, folder: string): Promi
   const known = await gitIn(machine, root, ["remote", "get-url", SITE_REMOTE]);
   if (known.code === 0) {
     throw new Error(
-      `${root} was imported before: its remote ${SITE_REMOTE} is ${known.stdout.trim()}. Run npx ${COMMAND} dev there, or remove that remote to import the project as another site.`,
+      `${root} was imported before: its remote ${SITE_REMOTE} is ${known.stdout.trim()}. Run ${TYPED} dev there, or remove that remote to import the project as another site.`,
     );
   }
   if (await succeeds(machine, root, ["show-ref", "--verify", "--quiet", `refs/heads/${IMPORT_BRANCH}`])) {

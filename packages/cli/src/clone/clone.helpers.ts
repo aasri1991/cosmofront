@@ -1,11 +1,10 @@
 import type { Manager } from "../managers/managers.types.ts";
-import { COMMAND } from "../settings/settings.constants.ts";
+import { TYPED } from "../settings/settings.ts";
 
 export const MERGE_THEN_PUBLISH =
   "Then merge the branch into the draft from the site's Developer settings. Publishing stays in the editor.";
 
-export const devLine = (manager: Manager): string =>
-  `  npx ${COMMAND} dev      (${manager.dev}, with the draft's settings)`;
+export const devLine = (manager: Manager): string => `  ${TYPED} dev      (${manager.dev}, with the draft's settings)`;
 
 export const readyLines = (site: string, manager: Manager): string[] => [
   "",
