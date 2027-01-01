@@ -5,7 +5,8 @@ import { signedIn } from "../account/account.ts";
 import { QUIET } from "../git/git.constants.ts";
 import type { Machine } from "../machine/machine.types.ts";
 import { installPackages, siteManager } from "../managers/managers.ts";
-import { COMMAND, DRAFT_BRANCH } from "../settings/settings.constants.ts";
+import { DRAFT_BRANCH } from "../settings/settings.constants.ts";
+import { TYPED } from "../settings/settings.ts";
 import { SIGN_IN_AGAIN } from "../site/site.constants.ts";
 import { isSiteName } from "../site/site.helpers.ts";
 import { readyLines } from "./clone.helpers.ts";
@@ -28,7 +29,7 @@ export async function cloneSite(machine: Machine, gitUrl: string, site: string):
 
 export async function clone(machine: Machine, app: string, site: string | undefined): Promise<void> {
   if (!isSiteName(site)) {
-    throw new Error(`Name the site to clone as its address shows it: npx ${COMMAND} clone my-site`);
+    throw new Error(`Name the site to clone as its address shows it: ${TYPED} clone my-site`);
   }
   if (folderTaken(machine, site)) {
     throw new Error(`A folder named ${site} is already here: run the command from another folder.`);

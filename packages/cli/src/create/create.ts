@@ -4,7 +4,7 @@ import { FRAMEWORK_IDS, frameworkNamed } from "../frameworks/frameworks.helpers.
 import type { Framework } from "../frameworks/frameworks.types.ts";
 import type { Machine } from "../machine/machine.types.ts";
 import { askChoice, askText } from "../prompt/prompt.ts";
-import { COMMAND } from "../settings/settings.constants.ts";
+import { TYPED } from "../settings/settings.ts";
 import { startSite } from "../site/new-site.ts";
 import { CREATE_EXAMPLE } from "./create.constants.ts";
 
@@ -37,7 +37,7 @@ export async function create(
   const { gitUrl, site } = await startSite(machine, app, name, framework);
   if (folderTaken(machine, site.slug)) {
     throw new Error(
-      `A folder named ${site.slug} is already here: run npx ${COMMAND} clone ${site.slug} from another folder.`,
+      `A folder named ${site.slug} is already here: run ${TYPED} clone ${site.slug} from another folder.`,
     );
   }
   await cloneSite(machine, gitUrl, site.slug);

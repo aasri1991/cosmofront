@@ -1,4 +1,4 @@
-// What people type after `npx`: the package's name on npm.
+// What people type after `npx`, `pnpm dlx` or `bunx`: the package's name on npm.
 export const COMMAND = "cosmofront";
 
 export const APP_VARIABLE = "COSMOFRONT_APP";
