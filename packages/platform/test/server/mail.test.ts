@@ -6,7 +6,7 @@ import { bodyOf, defined, fieldsOf } from "./server.helpers.ts";
 
 const MAIL: FieldsMail = {
   subject: "A question",
-  to: ["owner@site.example"],
+  to: "owner@site.example",
   replyTo: "ada@visitor.example",
   fromName: "The shop",
   intro: "From the contact form",

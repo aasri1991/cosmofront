@@ -186,6 +186,8 @@ its key, again each minute; a site with no key reads the empty list the package 
 `sendMail` sends an email to the site's owner, from the site's server: contact forms, never marketing. Every outcome
 is a code (`MailResult`) for the site to word in its own language. A send a visitor's form makes names the visitor
 (`visitor`, the token `signVisitor` makes from the visitor's network address, which the template's `guardForm` gives): past the platform's cap per visitor it answers `visitor`.
+One send goes to one address (`to`, the owner's account address when left out): to tell several people, call `sendMail`
+once for each and read each result, so a send that failed is sent again alone.
 
 `sendAuthMail` sends the emails a site's visitor accounts need, to the visitor, from the site's server: the site names a
 `kind` (`AuthMailKind`) and gives what it carries (a `url` on the site's own addresses, a `code`, a `newEmail`); the

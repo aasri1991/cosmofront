@@ -11,8 +11,9 @@ const MAIL_API_VERSION = "v1";
 
 interface MailBase {
   subject: string;
-  // The owner's account address when left out; any other must be confirmed in the site's settings. Five at most.
-  to?: string | string[];
+  // The owner's account address when left out; any other must be confirmed in the site's settings. One address a
+  // send: to tell several people, send once for each, so each has its own answer.
+  to?: string;
   // The visitor's validated address: the owner answers it with "Reply".
   replyTo?: string;
   // The name the reader sees as the sender; the site's name when left out.
