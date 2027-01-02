@@ -23,7 +23,7 @@ test("a new site is read whole, and a refusal is said by its code", () => {
   refusal(400, {}, /^Error: The app refused this name: choose a shorter one, or another one\.$/);
   refusal(404, {}, /^Error: This computer's token was removed: sign in again with npx cosmofront login\.$/);
   refusal(409, {}, /^Error: This account holds as many sites without a plan as it may keep\./);
-  refusal(429, {}, /^Error: Too many sites in a row/);
+  refusal(429, {}, /^Error: Too many sites created in a short time/);
   refusal(503, {}, /^Error: Developer access is not open on this app for now\.$/);
   refusal(500, {}, /^Error: https:\/\/a\.test did not create the site \(500\)\. Try again in a moment\.$/);
   refusal(201, {}, /did not create the site \(201\)/);
