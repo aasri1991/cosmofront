@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { join } from "node:path";
 import { test } from "node:test";
 
+import { MANAGERS } from "../esm/managers/managers.constants.js";
 import { installCommand, managerOf, runnerOf } from "../esm/managers/managers.helpers.js";
 import { installPackages, siteManager } from "../esm/managers/managers.js";
 import { testMachine, writeFiles } from "./support/test-machine.ts";
@@ -18,6 +19,18 @@ test("the lockfile names the manager, how it installs and how it runs the dev sc
     assert.deepEqual(manager.runDev(["--port", "3"]), runDev);
     assert.deepEqual(manager.runDev([]), ["run", "dev"]);
   }
+});
+
+// The platform installs a site by the same list: a lockfile added or removed here changes there too.
+test("a site's lockfile is one of three, each naming its manager", () => {
+  assert.deepEqual(
+    MANAGERS.map(({ lockfile, name }) => [lockfile, name]),
+    [
+      ["pnpm-lock.yaml", "pnpm"],
+      ["package-lock.json", "npm"],
+      ["bun.lock", "bun"],
+    ],
+  );
 });
 
 test("the manager that started the command is the one its hints name", () => {
