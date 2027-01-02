@@ -1,31 +1,61 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { ask } from "../api/api.ts";
+import { type AppAnswer, ask } from "../api/api.ts";
 import { sameHost } from "../git/git.helpers.ts";
 import { keepCredential } from "../git/git.ts";
 import { readText } from "../json/json.ts";
 import type { Machine } from "../machine/machine.types.ts";
 import { readState, writeState } from "../state/state.ts";
 import type { SignIn } from "../state/state.types.ts";
-import { ENDINGS, EXPIRED_REQUEST, UNKNOWN_REQUEST } from "./login.constants.ts";
+import { ENDINGS, EXPIRED_REQUEST, FAILED_CHECKS, SLOWEST_PAUSE_MS, UNKNOWN_REQUEST } from "./login.constants.ts";
 import { computerName, readApproval, readRequest } from "./login.helpers.ts";
 import type { Approval, SignInRequest } from "./login.types.ts";
 
-async function waitForApproval(app: string, { code, secret, interval, expiresAt }: SignInRequest): Promise<Approval> {
-  let pause = interval * 1000;
-  const end = Date.parse(expiresAt) + interval * 1000;
+const refusal = (app: string, status: number): string =>
+  `${app} refused the request (${String(status)}). Run the command again.`;
+
+// One check of the request. An error when it got no answer to read: the app was not reached, or is failing itself.
+async function check(app: string, code: string, secret: string): Promise<AppAnswer | Error> {
+  try {
+    const reply = await ask(app, "/device/requests/poll", { code, secret });
+    return reply.status < 500 ? reply : new Error(refusal(app, reply.status));
+  } catch (error) {
+    return error instanceof Error ? error : new Error(String(error));
+  }
+}
+
+async function waitForApproval(
+  machine: Machine,
+  app: string,
+  { code, secret, interval, expiresAt }: SignInRequest,
+): Promise<Approval> {
+  let pace = interval * 1000;
+  let pause = pace;
+  let failed = 0;
+  const end = Date.parse(expiresAt) + pace;
   while (Date.now() < end) {
     await sleep(pause);
-    const { status, answer } = await ask(app, "/device/requests/poll", { code, secret });
-    if (status === 429) {
-      pause += 1000;
+    const reply = await check(app, code, secret);
+    if (reply instanceof Error) {
+      failed += 1;
+      if (failed > FAILED_CHECKS) throw reply;
+      if (failed === 1) machine.print(`${app} did not answer. Still waiting…`);
+      pause = Math.min(pause * 2, Math.max(pace, SLOWEST_PAUSE_MS));
       continue;
     }
+    failed = 0;
+    const { status, answer } = reply;
+    if (status === 429) {
+      pace += 1000;
+      pause = pace;
+      continue;
+    }
+    pause = pace;
     if (status === 404) throw new Error(UNKNOWN_REQUEST);
     const state = readText(answer["state"]);
     const approval = state === "approved" ? readApproval(answer) : undefined;
     if (status !== 200 || (state === "approved" && approval === undefined)) {
-      throw new Error(`${app} refused the request (${String(status)}). Run the command again.`);
+      throw new Error(refusal(app, status));
     }
     if (approval !== undefined) return approval;
     if (state === "pending") continue;
@@ -47,7 +77,7 @@ export async function login(machine: Machine, app: string): Promise<SignIn> {
   machine.print(`  ${page}`);
   machine.print("Waiting for the approval…");
   machine.openBrowser(page);
-  const { gitUrl, login: name, token, account, person } = await waitForApproval(app, request);
+  const { gitUrl, login: name, token, account, person } = await waitForApproval(machine, app, request);
   const before = readState(machine, app);
   const { place, setHelper } = await keepCredential(machine, gitUrl, name, token);
   // A helper this command set at an earlier sign-in is found in place at this one: it is still this command's to unset.

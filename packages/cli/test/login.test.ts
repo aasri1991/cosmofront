@@ -5,12 +5,13 @@ import { test } from "node:test";
 
 import { signedIn } from "../esm/account/account.js";
 import { readCredential } from "../esm/git/git.js";
+import { FAILED_CHECKS } from "../esm/login/login.constants.js";
 import { computerName, readApproval, readRequest } from "../esm/login/login.helpers.js";
 import { login } from "../esm/login/login.js";
 import { logout } from "../esm/logout/logout.js";
 import { stateFileName, stateFolder } from "../esm/state/state.helpers.js";
 import { readState } from "../esm/state/state.js";
-import { type Answer, signIn, testApp } from "./support/test-app.ts";
+import { type Answer, CUT, signIn, testApp } from "./support/test-app.ts";
 import { testMachine } from "./support/test-machine.ts";
 
 const request = (expiresIn = 60_000) => ({
@@ -104,6 +105,35 @@ test("asked to slow down, the wait goes on one second slower", async (context) =
   const start = Date.now();
   await login(machine, app.address);
   assert.ok(Date.now() - start >= 1000);
+});
+
+test("a check that gets no answer is made again, and the sign-in goes on", async (context) => {
+  const { machine, printed } = testMachine(context);
+  const app = await testApp(context, {
+    "/device/requests": [{ status: 201, body: request() }],
+    "/device/requests/poll": (address) => [PENDING, CUT, { status: 503 }, PENDING, CUT, approved(address)],
+  });
+  assert.deepEqual(await login(machine, app.address), { gitUrl: app.gitUrl, ...SIGNED_IN });
+  assert.equal(app.calls.length, 7);
+  const told = printed.filter((line) => line === `${app.address} did not answer. Still waiting…`);
+  assert.equal(told.length, 2);
+  assert.equal(await readCredential(machine, app.gitUrl, "ada"), "token-2");
+});
+
+test("an app that stays away ends the sign-in with the reason, after a few slower checks", async (context) => {
+  const { machine } = testMachine(context);
+  const app = await testApp(context, {
+    "/device/requests": [{ status: 201, body: request() }],
+    "/device/requests/poll": [CUT],
+  });
+  const start = Date.now();
+  await assert.rejects(login(machine, app.address), {
+    message: `${app.address} could not be reached. Check your connection, then run the command again.`,
+  });
+  assert.equal(app.calls.length, 1 + FAILED_CHECKS + 1);
+  // Each wait is twice the last: 10 ms, then 20, 40, 80, 160 and 320.
+  assert.ok(Date.now() - start >= 630);
+  assert.equal(readState(machine, app.address), undefined);
 });
 
 test("a request that ends without a token says why and keeps nothing", async (context) => {

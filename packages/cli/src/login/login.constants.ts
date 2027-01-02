@@ -1,3 +1,8 @@
+// A check that got no answer is made again, each wait twice the last and never longer than this, this many times in a
+// row: the sign-in then ends with the reason.
+export const SLOWEST_PAUSE_MS = 15_000;
+export const FAILED_CHECKS = 5;
+
 export const UNKNOWN_REQUEST = "The request is no longer known. Run the command again.";
 
 export const EXPIRED_REQUEST = "The request expired before it was approved. Run the command again.";

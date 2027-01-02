@@ -10,6 +10,9 @@ import { type TestMachine, writeFiles } from "./test-machine.ts";
 
 export type Answer = { status: number; body?: unknown; text?: string };
 
+// The connection cut before any answer: what a lost network gives.
+export const CUT: Answer = { status: 0 };
+
 export type Call = { path: string; body: JsonObject };
 
 export type TestApp = { address: string; gitUrl: string; calls: Call[] };
@@ -30,6 +33,10 @@ export async function testApp(
     const given = answers[path] ?? [{ status: 500 }];
     const list = typeof given === "function" ? given(address) : given;
     const answer = list[Math.min(turn, list.length - 1)] ?? { status: 500 };
+    if (answer === CUT) {
+      request.socket.destroy();
+      return;
+    }
     response.writeHead(answer.status, { "content-type": "application/json", connection: "close" });
     response.end(answer.text ?? JSON.stringify(answer.body ?? {}));
   });
