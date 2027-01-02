@@ -162,6 +162,11 @@ test("an Unsplash photo keeps its own parameters and takes a quality per format"
   assert.equal(sizer(300, 200, "jpg", 2), `${base}&dpr=2&fit=crop&fm=jpg&q=75`);
 });
 
+test("an Unsplash address written with capitals or its port is sized like any other", () => {
+  const sizer = sizerOf("https://Images.Unsplash.com:443/photo-1", undefined, undefined);
+  assert.equal(sizer?.(300, 200, "webp"), "https://images.unsplash.com/photo-1?w=300&h=200&fit=crop&fm=webp&q=75");
+});
+
 test("the focus stays inside the picture and the zoom between 1 and 3", () => {
   const cropOf = (focus: [number, number] | undefined, zoom: number | undefined) =>
     sizerOf(KEY, focus, zoom)?.(10, 10, "webp").split("&fm=webp")[1];
